@@ -15,13 +15,13 @@ Personal portfolio for Vinod R, a third-year BCA student exploring **Full Stack 
 ## Main sections
 - Profile and education
 - Technical skills and learning interests
-- Circlo logo and full-height app screenshots
+- Project showcase: Circlo, Sunshine Gifts Store, WebShield, and DesignReify
 - Cybersecurity learning path
 - Certificates with a click-to-view modal
 - Achievements, GitHub, LinkedIn, and contact details
 
 ## Project status and accuracy
-Circlo is shown as in development. The cybersecurity section is explicitly presented as a learning path, not professional experience. Update the project status and links when the actual repositories or live demos are ready.
+Circlo and DesignReify are shown as in development. Sunshine Gifts Store has a live demo. WebShield is presented as a functional project tested locally; it is not advertised as publicly deployed. The cybersecurity section is explicitly presented as a learning path, not professional experience.
 
 ## Publish using GitHub Pages
 1. Push the complete folder contents to the intended GitHub repository.

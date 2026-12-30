@@ -403,3 +403,18 @@ body.light .certificate-modal>img { background: #e9edf5; }
     max-height: 220px !important;
   }
 }
+
+
+/* Remove the DesignReify title and photo counter overlay above the screenshots. */
+.designreify-carousel-top,
+.designreify-gallery-heading,
+.designreify-count,
+#designreifyCount {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}

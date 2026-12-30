@@ -596,3 +596,17 @@ body.light .certificate-modal>img { background: #e9edf5; }
     padding: 22px;
   }
 }
+
+
+/* Keep the static DesignReify caption comfortably inset from the card edges. */
+.designreify-gallery .designreify-static-copy {
+  flex: 0 0 auto;
+  width: 100%;
+  padding: 10px 26px 13px;
+  margin: 0;
+  box-sizing: border-box;
+  text-align: left;
+}
+@media (max-width: 600px) {
+  .designreify-gallery .designreify-static-copy { padding: 9px 20px 12px; }
+}

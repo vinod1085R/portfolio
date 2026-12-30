@@ -476,3 +476,64 @@ body.light .certificate-modal>img { background: #e9edf5; }
  .designreify-gallery .designreify-slide img{height:220px!important;max-height:220px!important}
  .designreify-gallery .designreify-slide-copy h3{font-size:18px}
 }
+
+
+/* DesignReify gallery: use the same compact card proportions and layout as Circlo. */
+.project-art.designreify-gallery{
+  height:370px!important;min-height:370px!important;max-height:370px!important;
+  width:100%;padding:0!important;display:flex!important;flex-direction:column;
+  align-items:stretch;justify-content:flex-start;gap:0;overflow:hidden!important;
+  border-radius:24px;background:#050505;
+}
+.designreify-gallery .designreify-carousel-window{
+  display:block;width:100%;height:auto;min-height:0;max-height:none;
+  flex:1 1 0;overflow:hidden!important;touch-action:pan-y;
+}
+.designreify-gallery .designreify-carousel-track{
+  display:flex;width:100%;height:100%;min-height:0;transition:transform .35s ease;
+}
+.designreify-gallery .designreify-slide{
+  display:grid;flex:0 0 100%;width:100%;height:100%;min-width:0;min-height:0;
+  grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;
+  align-items:stretch;gap:7px;padding:0 13px 8px;overflow:hidden;
+}
+.designreify-gallery .designreify-slide img{
+  display:block;width:100%!important;height:205px!important;min-height:0!important;
+  max-height:205px!important;object-fit:contain!important;object-position:center;
+  border-radius:12px;background:#090a0d;cursor:zoom-in!important;
+}
+.designreify-gallery .designreify-slide-copy{
+  min-width:0;padding:0 3px 2px;text-align:left;overflow:hidden;
+}
+.designreify-gallery .designreify-slide-copy span{
+  display:block;font-size:8px;letter-spacing:1.2px;line-height:1.3;color:var(--accent);font-weight:800;
+}
+.designreify-gallery .designreify-slide-copy h3{
+  margin:3px 0;font:600 18px/1.15 "Space Grotesk",sans-serif;color:var(--text);
+}
+.designreify-gallery .designreify-slide-copy p{margin:0;font-size:10px;line-height:1.35;color:var(--muted)}
+.designreify-gallery .designreify-carousel-controls{
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;gap:12px;padding:0 12px 8px;
+}
+.designreify-gallery .designreify-carousel-controls>button{
+  width:27px;height:27px;border-radius:50%;border:1px solid var(--line);
+  background:var(--surface2);color:var(--text);cursor:pointer;
+}
+.designreify-gallery .designreify-dots{display:flex;gap:5px}
+.designreify-gallery .designreify-dots button{
+  width:7px;height:7px;padding:0;border:0;border-radius:50%;
+  background:var(--muted);opacity:.45;cursor:pointer;
+}
+.designreify-gallery .designreify-dots button.active{
+  width:20px;border-radius:8px;background:var(--accent);opacity:1;
+}
+.designreify-gallery .designreify-source{
+  display:block;flex:0 0 auto;text-align:center;padding:0 10px 10px;
+  font-size:10px;font-weight:700;color:var(--muted);
+}
+.designreify-gallery .designreify-source:hover{color:var(--accent)}
+@media(max-width:900px){.project-art.designreify-gallery{grid-column:2}}
+@media(max-width:600px){
+  .project-art.designreify-gallery{grid-column:auto;width:100%;height:390px!important;min-height:390px!important;max-height:390px!important}
+  .designreify-gallery .designreify-slide img{height:220px!important;max-height:220px!important}
+}

@@ -306,3 +306,25 @@ body.light .certificate-modal>img { background: #e9edf5; }
 .achievement-links a:hover{text-decoration:underline}
 @media(max-width:900px){.designreify-gallery{grid-column:2}}
 @media(max-width:600px){.designreify-gallery{grid-column:auto;padding:13px}.designreify-shot img{height:105px}}
+
+
+/* DesignReify gallery mirrors the compact swipeable Circlo project carousel */
+.project-art.designreify-gallery{height:370px;min-height:370px;padding:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:0;border-radius:24px;background:#050505;overflow:hidden}
+.designreify-carousel-top{display:flex;justify-content:space-between;gap:10px;flex:0 0 auto;padding:13px 14px 10px;font-size:9px;letter-spacing:.7px;color:#b7beca}
+.designreify-carousel-window{width:100%;flex:1;min-height:0;overflow:hidden;touch-action:pan-y;outline:none}
+.designreify-carousel-track{height:100%;display:flex;transition:transform .35s ease;will-change:transform}
+.designreify-slide{height:100%;flex:0 0 100%;min-width:0;display:grid;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:7px;padding:0 13px 8px}
+.designreify-slide img{height:205px;min-height:0;width:100%;max-width:100%;object-fit:contain;object-position:center;border-radius:12px;background:#090a0d;cursor:default}
+.designreify-slide-copy{padding:0 3px}
+.designreify-slide-copy span{font-size:8px;letter-spacing:1.2px;color:var(--accent)}
+.designreify-slide-copy h4{font-size:18px;color:var(--text);margin:3px 0}
+.designreify-slide-copy p{font-size:10px;line-height:1.35;color:var(--muted);margin:0}
+.designreify-carousel-controls{display:flex;align-items:center;justify-content:center;flex:0 0 auto;gap:12px;padding:0 12px 8px}
+.designreify-carousel-controls>button{width:27px;height:27px;border-radius:50%;border:1px solid var(--line);background:var(--surface2);color:var(--text);cursor:pointer}
+.designreify-dots{display:flex;gap:5px}
+.designreify-dots button{width:7px;height:7px;border:0;border-radius:50%;background:var(--muted);opacity:.45;padding:0;cursor:pointer}
+.designreify-dots button.active{opacity:1;background:var(--accent);width:20px;border-radius:8px}
+.designreify-source{display:block;flex:0 0 auto;text-align:center;padding:0 10px 10px;font-size:10px;font-weight:700;color:var(--muted)}
+.designreify-source:hover{color:var(--accent)}
+@media(max-width:900px){.project-art.designreify-gallery{grid-column:2;height:370px;min-height:370px}}
+@media(max-width:600px){.project-art.designreify-gallery{grid-column:auto;height:390px;min-height:390px}.designreify-slide img{height:220px}}

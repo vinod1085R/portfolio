@@ -543,3 +543,56 @@ body.light .certificate-modal>img { background: #e9edf5; }
 .designreify-gallery .designreify-carousel-track {
   overflow: visible !important;
 }
+
+
+/* Portfolio layout refinement: tighter section rhythm and cleaner content spacing. */
+.section {
+  padding-block: 88px;
+}
+.section-heading {
+  margin-bottom: 38px;
+}
+.project-feature {
+  padding-block: 36px;
+}
+.about-grid {
+  gap: 48px;
+}
+.skill-card {
+  padding: 24px;
+  min-height: 210px;
+}
+.experience-card,
+.github-panel {
+  padding: 30px;
+}
+.contact-grid {
+  gap: 48px;
+}
+@media (max-width: 900px) {
+  .section {
+    padding-block: 76px;
+  }
+  .section-heading {
+    margin-bottom: 32px;
+  }
+}
+@media (max-width: 600px) {
+  .section {
+    padding-block: 64px;
+  }
+  .section-heading {
+    margin-bottom: 26px;
+  }
+  .project-feature {
+    padding-block: 28px;
+  }
+  .skill-card {
+    min-height: 0;
+    padding: 22px;
+  }
+  .experience-card,
+  .github-panel {
+    padding: 22px;
+  }
+}

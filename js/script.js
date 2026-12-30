@@ -181,7 +181,7 @@ contactForm?.addEventListener('submit', event => {
   let index=0,startX=0;
   const show=n=>{
     index=(n+slides.length)%slides.length;
-    track.style.transform=`translateX(-${index*100}%)`;
+    track.style.transform=`translate3d(-${index*viewport.clientWidth}px,0,0)`;
     if(count)count.textContent=`${index+1} / ${slides.length}`;
     dots.forEach((dot,i)=>{dot.classList.toggle('active',i===index);dot.setAttribute('aria-pressed',String(i===index));});
   };
@@ -211,4 +211,6 @@ contactForm?.addEventListener('submit', event => {
   lightbox?.addEventListener('touchstart',e=>{lightboxStartX=e.changedTouches[0].screenX;},{passive:true});
   lightbox?.addEventListener('touchend',e=>{const delta=e.changedTouches[0].screenX-lightboxStartX;if(Math.abs(delta)>50){show(index+(delta<0?1:-1));updateLightbox();}},{passive:true});
   show(0);
+  // Recalculate the exact slide offset when the gallery width changes.
+  window.addEventListener('resize', () => show(index));
 })();

@@ -190,5 +190,24 @@ contactForm?.addEventListener('submit', event => {
   viewport.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(index-1);if(e.key==='ArrowRight')show(index+1);});
   viewport.addEventListener('touchstart',e=>{startX=e.changedTouches[0].screenX;},{passive:true});
   viewport.addEventListener('touchend',e=>{const delta=e.changedTouches[0].screenX-startX;if(Math.abs(delta)>45)show(index+(delta<0?1:-1));},{passive:true});
+
+  // Click any screenshot to open a full-screen viewer with navigation and swipe.
+  const lightbox=document.getElementById('designreifyLightbox');
+  const lightboxImage=document.getElementById('designreifyLightboxImage');
+  const lightboxTitle=document.getElementById('designreifyLightboxTitle');
+  const lightboxCount=document.getElementById('designreifyLightboxCount');
+  const labels=['Dashboard overview','Projects and workspace','Transactions and accounting','Billing and invoices','User management','Access requests and permissions'];
+  let previousFocus=null,lightboxStartX=0;
+  const updateLightbox=()=>{const img=slides[index].querySelector('img');lightboxImage.src=img.currentSrc||img.src;lightboxImage.alt=img.alt;lightboxTitle.textContent=labels[index]||'DesignReify';lightboxCount.textContent=${index+1}+' / '+slides.length;};
+  const openLightbox=i=>{show(i);previousFocus=document.activeElement;updateLightbox();lightbox.classList.add('is-open');lightbox.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';document.getElementById('designreifyLightboxClose').focus();};
+  const closeLightbox=()=>{lightbox.classList.remove('is-open');lightbox.setAttribute('aria-hidden','true');lightboxImage.removeAttribute('src');document.body.style.overflow='';previousFocus?.focus?.();};
+  slides.forEach((slide,i)=>{const img=slide.querySelector('img');img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label','View '+labels[i]+' screenshot larger');img.addEventListener('click',()=>openLightbox(i));img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLightbox(i);}});});
+  document.getElementById('designreifyLightboxClose')?.addEventListener('click',closeLightbox);
+  document.getElementById('designreifyLightboxPrev')?.addEventListener('click',()=>{show(index-1);updateLightbox();});
+  document.getElementById('designreifyLightboxNext')?.addEventListener('click',()=>{show(index+1);updateLightbox();});
+  lightbox?.addEventListener('click',e=>{if(e.target===lightbox)closeLightbox();});
+  document.addEventListener('keydown',e=>{if(!lightbox?.classList.contains('is-open'))return;if(e.key==='Escape')closeLightbox();if(e.key==='ArrowLeft'){show(index-1);updateLightbox();}if(e.key==='ArrowRight'){show(index+1);updateLightbox();}});
+  lightbox?.addEventListener('touchstart',e=>{lightboxStartX=e.changedTouches[0].screenX;},{passive:true});
+  lightbox?.addEventListener('touchend',e=>{const delta=e.changedTouches[0].screenX-lightboxStartX;if(Math.abs(delta)>50){show(index+(delta<0?1:-1));updateLightbox();}},{passive:true});
   show(0);
 })();

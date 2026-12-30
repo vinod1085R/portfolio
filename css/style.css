@@ -440,3 +440,39 @@ body.light .certificate-modal>img { background: #e9edf5; }
 .designreify-gallery .designreify-slide-copy h3{margin:3px 0 2px;font:600 15px/1.2 "Space Grotesk",sans-serif;color:var(--text)}
 .designreify-gallery .designreify-slide-copy p{margin:0;font-size:9px;line-height:1.35;color:var(--muted)}
 @media(max-width:600px){.designreify-gallery .designreify-slide-copy h3{font-size:14px}.designreify-gallery .designreify-slide-copy p{font-size:9px}}
+
+
+/* Match the Circlo carousel layout exactly: screenshot, details underneath, arrows/dots below. */
+.project-art.designreify-gallery{
+  height:370px!important;min-height:370px!important;max-height:370px!important;
+  padding:0!important;display:flex!important;flex-direction:column;
+  justify-content:flex-start;align-items:stretch;gap:0;overflow:hidden!important;
+}
+.designreify-gallery .designreify-carousel-window{flex:1 1 auto;min-height:0;height:0;overflow:hidden!important;touch-action:pan-y}
+.designreify-gallery .designreify-carousel-track{height:100%;display:flex;transition:transform .35s ease}
+.designreify-gallery .designreify-slide{
+  height:100%;flex:0 0 100%;min-width:0;min-height:0;
+  display:grid;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;
+  align-items:stretch;gap:7px;padding:0 13px 8px;overflow:hidden;
+}
+.designreify-gallery .designreify-slide img{
+  display:block;width:100%!important;height:205px!important;min-height:0!important;max-height:205px!important;
+  object-fit:contain!important;object-position:center;background:#090a0d;border-radius:12px;cursor:zoom-in!important;
+}
+.designreify-gallery .designreify-slide-copy{min-width:0;padding:0 3px;overflow:hidden}
+.designreify-gallery .designreify-slide-copy span{display:block;font-size:8px;letter-spacing:1.2px;line-height:1.3;color:var(--accent)}
+.designreify-gallery .designreify-slide-copy h3{font:600 18px/1.15 "Space Grotesk",sans-serif;letter-spacing:-.4px;color:var(--text);margin:3px 0}
+.designreify-gallery .designreify-slide-copy p{font-size:10px;line-height:1.35;color:var(--muted);margin:0}
+.designreify-gallery .designreify-carousel-controls{display:flex;align-items:center;justify-content:center;flex:0 0 auto;gap:12px;padding:0 12px 8px}
+.designreify-gallery .designreify-carousel-controls>button{width:27px;height:27px;border-radius:50%;border:1px solid var(--line);background:var(--surface2);color:var(--text);cursor:pointer}
+.designreify-gallery .designreify-dots{display:flex;gap:5px}
+.designreify-gallery .designreify-dots button{width:7px;height:7px;border:0;border-radius:50%;background:var(--muted);opacity:.45;padding:0;cursor:pointer}
+.designreify-gallery .designreify-dots button.active{opacity:1;background:var(--accent);width:20px;border-radius:8px}
+.designreify-gallery .designreify-source{flex:0 0 auto;display:block;text-align:center;padding:0 10px 10px;font-size:10px;font-weight:700;color:var(--muted)}
+.designreify-gallery .designreify-source:hover{color:var(--accent)}
+@media(max-width:900px){.project-art.designreify-gallery{grid-column:2}}
+@media(max-width:600px){
+ .project-art.designreify-gallery{grid-column:auto;width:100%;height:390px!important;min-height:390px!important;max-height:390px!important}
+ .designreify-gallery .designreify-slide img{height:220px!important;max-height:220px!important}
+ .designreify-gallery .designreify-slide-copy h3{font-size:18px}
+}

@@ -418,3 +418,17 @@ body.light .certificate-modal>img { background: #e9edf5; }
   padding: 0 !important;
   overflow: hidden !important;
 }
+
+
+/* DesignReify full-screen screenshot viewer, styled to match Circlo. */
+.designreify-lightbox{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;gap:clamp(10px,3vw,36px);padding:24px;background:rgba(5,6,9,.97);backdrop-filter:blur(10px)}
+.designreify-lightbox.is-open{display:flex}
+.designreify-lightbox .circlo-lightbox-content{display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(78vw,1100px);height:min(90vh,1000px);min-width:0}
+.designreify-lightbox .circlo-lightbox-content img{display:block;width:100%;height:calc(100% - 48px);object-fit:contain;min-height:0;border-radius:4px}
+.designreify-lightbox .circlo-lightbox-caption{display:flex;justify-content:space-between;width:100%;padding-top:12px;color:#f4f4f5;font-size:14px}
+.designreify-lightbox .circlo-lightbox-close{position:absolute;top:18px;right:22px;width:46px;height:46px;font-size:32px}
+.designreify-lightbox .circlo-lightbox-nav{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;font-size:34px;color:#fff;background:rgba(30,32,38,.8);border:1px solid rgba(255,255,255,.25);border-radius:50%;cursor:pointer}
+.designreify-lightbox button:hover{background:#333741}
+.designreify-lightbox button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.designreify-slide img{cursor:zoom-in!important}
+@media(max-width:600px){.designreify-lightbox{gap:7px;padding:12px}.designreify-lightbox .circlo-lightbox-content{width:calc(100% - 82px);height:82vh}.designreify-lightbox .circlo-lightbox-nav{flex-basis:34px;width:34px;height:34px;font-size:27px}.designreify-lightbox .circlo-lightbox-close{top:12px;right:12px;width:40px;height:40px}.designreify-lightbox .circlo-lightbox-caption{font-size:12px}}

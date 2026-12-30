@@ -166,3 +166,29 @@ contactForm?.addEventListener('submit', event => {
     if (Math.abs(delta) > 50) { show(index + (delta < 0 ? 1 : -1)); updateLightbox(); }
   }, { passive: true });
 })();
+
+
+// DesignReify gallery: compact carousel matching the Circlo project preview.
+(() => {
+  const viewport=document.getElementById('designreifyCarousel');
+  const track=document.getElementById('designreifyTrack');
+  const dotsWrap=document.getElementById('designreifyDots');
+  if(!viewport||!track||!dotsWrap)return;
+  const slides=Array.from(track.children);
+  const dots=Array.from(dotsWrap.querySelectorAll('button'));
+  const count=document.getElementById('designreifyCount');
+  let index=0,startX=0;
+  const show=n=>{
+    index=(n+slides.length)%slides.length;
+    track.style.transform=`translateX(-${index*100}%)`;
+    if(count)count.textContent=`${index+1} / ${slides.length}`;
+    dots.forEach((dot,i)=>{dot.classList.toggle('active',i===index);dot.setAttribute('aria-pressed',String(i===index));});
+  };
+  document.getElementById('designreifyPrev')?.addEventListener('click',()=>show(index-1));
+  document.getElementById('designreifyNext')?.addEventListener('click',()=>show(index+1));
+  dots.forEach((dot,i)=>dot.addEventListener('click',()=>show(i)));
+  viewport.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(index-1);if(e.key==='ArrowRight')show(index+1);});
+  viewport.addEventListener('touchstart',e=>{startX=e.changedTouches[0].screenX;},{passive:true});
+  viewport.addEventListener('touchend',e=>{const delta=e.changedTouches[0].screenX-startX;if(Math.abs(delta)>45)show(index+(delta<0?1:-1));},{passive:true});
+  show(0);
+})();

@@ -168,14 +168,21 @@ contactForm?.addEventListener('submit', event => {
 })();
 
 
-// Make sure every remote DesignReify screenshot is fetched immediately, not only the first slide.
+// Eager-load DesignReify screenshots and try alternate GitHub image hosts if one fails.
 document.querySelectorAll('#designreifyTrack img').forEach(img => {
   img.loading = 'eager';
   img.decoding = 'async';
   img.addEventListener('error', () => {
-    if (img.dataset.fallbackTried) return;
-    img.dataset.fallbackTried = '1';
-    img.src = img.src.replace('https://raw.githubusercontent.com/vinod1085R/cheatGPT/main/', 'https://github.com/vinod1085R/cheatGPT/raw/refs/heads/main/');
+    const originalPath = img.getAttribute('src').replace(/^https:\/\/cdn\.jsdelivr\.net\/gh\/vinod1085R\/cheatGPT@main\//, '');
+    const fallbacks = [
+      'https://raw.githubusercontent.com/vinod1085R/cheatGPT/main/' + originalPath,
+      'https://github.com/vinod1085R/cheatGPT/raw/refs/heads/main/' + originalPath
+    ];
+    const next = Number(img.dataset.fallbackIndex || 0);
+    if (next < fallbacks.length) {
+      img.dataset.fallbackIndex = String(next + 1);
+      img.src = fallbacks[next];
+    }
   });
 });
 

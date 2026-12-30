@@ -198,7 +198,7 @@ contactForm?.addEventListener('submit', event => {
   const lightboxCount=document.getElementById('designreifyLightboxCount');
   const labels=['Dashboard overview','Projects and workspace','Transactions and accounting','Billing and invoices','User management','Access requests and permissions'];
   let previousFocus=null,lightboxStartX=0;
-  const updateLightbox=()=>{const img=slides[index].querySelector('img');lightboxImage.src=img.currentSrc||img.src;lightboxImage.alt=img.alt;lightboxTitle.textContent=labels[index]||'DesignReify';lightboxCount.textContent=${index+1}+' / '+slides.length;};
+  const updateLightbox=()=>{const img=slides[index].querySelector('img');lightboxImage.src=img.currentSrc||img.src;lightboxImage.alt=img.alt;lightboxTitle.textContent=labels[index]||'DesignReify';lightboxCount.textContent=`${index+1} / ${slides.length}`;};
   const openLightbox=i=>{show(i);previousFocus=document.activeElement;updateLightbox();lightbox.classList.add('is-open');lightbox.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';document.getElementById('designreifyLightboxClose').focus();};
   const closeLightbox=()=>{lightbox.classList.remove('is-open');lightbox.setAttribute('aria-hidden','true');lightboxImage.removeAttribute('src');document.body.style.overflow='';previousFocus?.focus?.();};
   slides.forEach((slide,i)=>{const img=slide.querySelector('img');img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label','View '+labels[i]+' screenshot larger');img.addEventListener('click',()=>openLightbox(i));img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLightbox(i);}});});

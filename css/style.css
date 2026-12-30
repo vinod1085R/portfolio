@@ -602,7 +602,7 @@ body.light .certificate-modal>img { background: #e9edf5; }
 .designreify-gallery .designreify-static-copy {
   flex: 0 0 auto;
   width: 100%;
-  padding: 10px 26px 13px;
+  padding: 10px 26px 13px 38px;
   margin: 0;
   box-sizing: border-box;
   text-align: left;

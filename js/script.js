@@ -181,7 +181,7 @@ contactForm?.addEventListener('submit', event => {
   let index=0,startX=0;
   const show=n=>{
     index=(n+slides.length)%slides.length;
-    track.style.transform=`translate3d(-${index*viewport.clientWidth}px,0,0)`;
+    track.style.transform=`translate3d(-${slides[index].offsetLeft}px,0,0)`;
     if(count)count.textContent=`${index+1} / ${slides.length}`;
     dots.forEach((dot,i)=>{dot.classList.toggle('active',i===index);dot.setAttribute('aria-pressed',String(i===index));});
   };

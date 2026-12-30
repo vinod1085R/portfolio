@@ -1,6 +1,6 @@
 # Vinod R — Portfolio
 
-Personal portfolio for Vinod R, a third-year BCA student exploring **Full Stack Development and Cybersecurity**.
+Personal portfolio for Vinod R, a final-year BCA student exploring **Full Stack Development and Cybersecurity**.
 
 ## Built with
 - HTML5 for page structure
@@ -17,8 +17,8 @@ Personal portfolio for Vinod R, a third-year BCA student exploring **Full Stack 
 - Technical skills and learning interests
 - Project showcase: Circlo, Sunshine Gifts Store, WebShield, and DesignReify
 - Cybersecurity learning path
-- Certificates with a click-to-view modal
-- Achievements, GitHub, LinkedIn, and contact details
+- Certificates with a click-to-view modal, including Lenovo and Spring certificates
+- Achievements including Voice AI Mixer participation and the TRAVORA team project, GitHub, LinkedIn, and contact details
 
 ## Project status and accuracy
 Circlo and DesignReify are shown as in development. Sunshine Gifts Store has a live demo. WebShield is presented as a functional project tested locally; it is not advertised as publicly deployed. The cybersecurity section is explicitly presented as a learning path, not professional experience.

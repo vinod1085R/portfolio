@@ -168,6 +168,17 @@ contactForm?.addEventListener('submit', event => {
 })();
 
 
+// Make sure every remote DesignReify screenshot is fetched immediately, not only the first slide.
+document.querySelectorAll('#designreifyTrack img').forEach(img => {
+  img.loading = 'eager';
+  img.decoding = 'async';
+  img.addEventListener('error', () => {
+    if (img.dataset.fallbackTried) return;
+    img.dataset.fallbackTried = '1';
+    img.src = img.src.replace('https://raw.githubusercontent.com/vinod1085R/cheatGPT/main/', 'https://github.com/vinod1085R/cheatGPT/raw/refs/heads/main/');
+  });
+});
+
 // DesignReify gallery: compact carousel matching the Circlo project preview.
 (() => {
   const viewport=document.getElementById('designreifyCarousel');

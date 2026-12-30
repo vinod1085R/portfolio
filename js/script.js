@@ -168,24 +168,7 @@ contactForm?.addEventListener('submit', event => {
 })();
 
 
-// Eager-load DesignReify screenshots and try alternate GitHub image hosts if one fails.
-document.querySelectorAll('#designreifyTrack img').forEach(img => {
-  img.loading = 'eager';
-  img.decoding = 'async';
-  img.addEventListener('error', () => {
-    const originalPath = img.getAttribute('src').replace(/^https:\/\/cdn\.jsdelivr\.net\/gh\/vinod1085R\/cheatGPT@main\//, '');
-    const fallbacks = [
-      'https://raw.githubusercontent.com/vinod1085R/cheatGPT/main/' + originalPath,
-      'https://github.com/vinod1085R/cheatGPT/raw/refs/heads/main/' + originalPath
-    ];
-    const next = Number(img.dataset.fallbackIndex || 0);
-    if (next < fallbacks.length) {
-      img.dataset.fallbackIndex = String(next + 1);
-      img.src = fallbacks[next];
-    }
-  });
-});
-
+// DesignReify screenshots are stored locally in the portfolio repository.
 // DesignReify gallery: compact carousel matching the Circlo project preview.
 (() => {
   const viewport=document.getElementById('designreifyCarousel');
